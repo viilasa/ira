@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import './goa-villas.css'
 import seo from '../data/goaVillasSeo.json'
 
@@ -92,7 +92,13 @@ function CallLink({ where, className = 'gv-call' }: { where: Where; className?: 
   )
 }
 
-/** A word in the sentence that is really a <select>. */
+const MOBILE_SHEET = '(max-width: 699px)'
+
+/**
+ * A word in the sentence that opens a list of choices.
+ * Phones get a bottom sheet with large rows; wider screens get a card under the word.
+ * The trigger is an inline span (role="button") so long choices can wrap across lines.
+ */
 function Blank<T extends string>({
   label,
   value,
@@ -104,27 +110,118 @@ function Blank<T extends string>({
   options: { value: T; text: string }[]
   onChange: (v: T) => void
 }) {
+  const [open, setOpen] = useState(false)
+  const wrapRef = useRef<HTMLSpanElement>(null)
+  const triggerRef = useRef<HTMLSpanElement>(null)
+  const listRef = useRef<HTMLUListElement>(null)
+  const listId = useId()
   const current = options.find((o) => o.value === value)?.text ?? ''
+
+  const close = (returnFocus = true) => {
+    setOpen(false)
+    if (returnFocus) triggerRef.current?.focus()
+  }
+
+  useEffect(() => {
+    if (!open) return
+    listRef.current?.querySelector<HTMLButtonElement>('[aria-selected="true"]')?.focus({ preventScroll: true })
+
+    const onPointer = (e: PointerEvent) => {
+      if (!wrapRef.current?.contains(e.target as Node)) setOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        close()
+      }
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+
+    const lockScroll = window.matchMedia(MOBILE_SHEET).matches
+    const prevOverflow = document.body.style.overflow
+    if (lockScroll) document.body.style.overflow = 'hidden'
+
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+      if (lockScroll) document.body.style.overflow = prevOverflow
+    }
+  }, [open])
+
+  const onTriggerKey = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
+      e.preventDefault()
+      setOpen(true)
+    }
+  }
+
+  const onListKey = (e: React.KeyboardEvent) => {
+    const items = Array.from(listRef.current?.querySelectorAll<HTMLButtonElement>('button') ?? [])
+    const i = items.indexOf(document.activeElement as HTMLButtonElement)
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      const next = e.key === 'ArrowDown' ? Math.min(i + 1, items.length - 1) : Math.max(i - 1, 0)
+      items[next]?.focus()
+    } else if (e.key === 'Tab') {
+      close(false)
+    }
+  }
+
   return (
-    <span className="gv-blank">
-      <span className="gv-blank__text" key={current} aria-hidden="true">
-        {current}
-      </span>
-      <svg className="gv-blank__caret" viewBox="0 0 10 6" aria-hidden="true">
-        <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.4" />
-      </svg>
-      <select
-        className="gv-blank__select"
-        aria-label={label}
-        value={value}
-        onChange={(e) => onChange(e.target.value as T)}
+    <span className={`gv-blank${open ? ' is-open' : ''}`} ref={wrapRef}>
+      <span
+        ref={triggerRef}
+        className="gv-blank__trigger"
+        role="button"
+        tabIndex={0}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={open ? listId : undefined}
+        aria-label={`${label}: ${current}. Change`}
+        onClick={() => (open ? close() : setOpen(true))}
+        onKeyDown={onTriggerKey}
       >
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.text}
-          </option>
-        ))}
-      </select>
+        <span className="gv-blank__text" key={current}>{current}</span>
+        <svg className="gv-blank__caret" viewBox="0 0 10 6" aria-hidden="true">
+          <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+        </svg>
+      </span>
+
+      {open && (
+        <>
+          <span className="gv-choice__backdrop" aria-hidden="true" onClick={() => close()} />
+          <span className="gv-choice" role="dialog" aria-label={label}>
+            <span className="gv-choice__label">{label}</span>
+            <ul id={listId} ref={listRef} className="gv-choice__list" role="listbox" aria-label={label} onKeyDown={onListKey}>
+              {options.map((o) => {
+                const selected = o.value === value
+                return (
+                  <li key={o.value}>
+                    <button
+                      type="button"
+                      role="option"
+                      aria-selected={selected}
+                      className="gv-choice__option"
+                      onClick={() => {
+                        onChange(o.value)
+                        close()
+                      }}
+                    >
+                      <span>{o.text}</span>
+                      {selected && (
+                        <svg viewBox="0 0 16 12" aria-hidden="true">
+                          <path d="M1.5 6.5l4 4 9-9" fill="none" stroke="currentColor" strokeWidth="1.8" />
+                        </svg>
+                      )}
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </span>
+        </>
+      )}
     </span>
   )
 }
@@ -170,16 +267,16 @@ function Composer() {
         <h2 id="gv-composer-title" className="gv-composer__title">
           Write to us in one tap.
         </h2>
-        <p className="gv-composer__hint">Change the underlined words to suit you.</p>
+        <p className="gv-composer__hint">Tap the underlined words to change them.</p>
 
-        <p className="gv-composer__sentence">
+        <div className="gv-composer__sentence">
           Hello IRA Estates. I’m looking at a{' '}
           <Blank<Size> label="Villa size" value={size} options={SIZE_OPTS} onChange={setSize} /> villa in
           Benaulim as{' '}
           <span className="gv-keep"><Blank<Purpose> label="What the villa is for" value={purpose} options={PURPOSE_OPTS} onChange={setPurpose} />.</span>{' '}
           Could you send me{' '}
           <span className="gv-keep"><Blank<Ask> label="What you would like from us" value={ask} options={ASK_OPTS} onChange={setAsk} />?</span>
-        </p>
+        </div>
 
         <div className="gv-composer__actions">
           <WaButton where="composer" text={message} tone="ivory">

@@ -297,52 +297,146 @@
 }
 @media (min-width: 900px) { .gv-composer__sentence { max-width: 28ch; } }
 
-.gv-blank {
-  position: relative;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.18em;
+/* ---------- the choosable words ---------- */
+.gv-blank { position: relative; }
+
+.gv-blank__trigger {
   color: #fff;
   font-style: italic;
-  border-bottom: 2px solid var(--gv-gold);
-  line-height: 1.1;
-  padding-bottom: 2px;
-  white-space: nowrap;
   cursor: pointer;
+  /* tinted chip + gold underline so the words read as tappable */
+  background: rgba(184, 156, 110, 0.16);
+  border-radius: 4px;
+  padding: 0 0.14em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  text-decoration: underline;
+  text-decoration-color: var(--gv-gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .2s ease;
 }
-.gv-blank:hover { border-bottom-color: var(--gv-ivory); }
-.gv-blank:focus-within {
+.gv-blank__trigger:hover,
+.gv-blank.is-open .gv-blank__trigger { background: rgba(184, 156, 110, 0.32); }
+.gv-blank__trigger:focus-visible {
   outline: 2px solid var(--gv-gold);
-  outline-offset: 4px;
-  border-radius: 2px;
+  outline-offset: 3px;
 }
 .gv-blank__text { animation: gv-swap .35s ease both; }
-@keyframes gv-swap { from { opacity: 0; transform: translateY(0.18em); } to { opacity: 1; transform: none; } }
+@keyframes gv-swap { from { opacity: 0; } to { opacity: 1; } }
 .gv-blank__caret {
-  width: 0.36em;
-  height: 0.22em;
+  display: inline-block;
+  width: 0.38em;
+  height: 0.24em;
+  margin-left: 0.14em;
+  vertical-align: 0.12em;
   color: var(--gv-gold);
-  align-self: center;
-  flex: none;
+  transition: transform .2s ease;
 }
-.gv-blank__select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-  font-size: 16px; /* stops iOS zoom */
-  appearance: none;
-}
-/* Keep a blank and its trailing punctuation on one line */
+.gv-blank.is-open .gv-blank__caret { transform: rotate(180deg); }
+
+/* Keep a word choice and its trailing punctuation together on wide screens */
 .gv-keep { white-space: nowrap; }
-/* Long option text must be able to wrap on narrow phones */
-@media (max-width: 520px) {
-  .gv-keep, .gv-blank { white-space: normal; }
-  .gv-blank { display: inline; }
-  .gv-blank__caret { display: inline-block; vertical-align: middle; margin-left: 0.15em; }
+@media (max-width: 699px) { .gv-keep { white-space: normal; } }
+
+/* Choice card (desktop) */
+.gv-choice {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  top: 100%;
+  margin-top: 14px;
+  display: block;
+  width: max-content;
+  min-width: 300px;
+  max-width: min(400px, 86vw);
+  padding: 8px;
+  background: var(--gv-ivory);
+  color: var(--gv-ink);
+  border-radius: 10px;
+  box-shadow: 0 24px 60px rgba(8, 12, 9, 0.45);
+  font-family: var(--gv-sans);
+  font-style: normal;
+  font-size: var(--gv-t-md);
+  line-height: 1.3;
+  white-space: normal;
+  text-align: left;
+  animation: gv-pop .18s ease-out both;
 }
+@keyframes gv-pop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.gv-choice__label {
+  display: block;
+  padding: 8px 14px 6px;
+  font-size: 0.8125rem;
+  color: var(--gv-stone);
+}
+.gv-choice__option {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-family: var(--gv-serif);
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--gv-ink);
+  text-align: left;
+}
+.gv-choice__option:hover,
+.gv-choice__option:focus-visible {
+  background: rgba(184, 156, 110, 0.2);
+  outline: none;
+}
+.gv-choice__option[aria-selected="true"] { font-weight: 600; }
+.gv-choice__option svg { width: 16px; height: 12px; flex: none; color: var(--gv-palm); }
+.gv-choice__backdrop { display: none; }
+
+/* Bottom sheet (phones) */
+@media (max-width: 699px) {
+  .gv-choice__backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(12, 18, 14, 0.55);
+    animation: gv-fade .2s ease both;
+  }
+  .gv-choice {
+    position: fixed;
+    z-index: 101;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    margin: 0;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    max-height: 80svh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 10px 12px calc(18px + env(safe-area-inset-bottom));
+    border-radius: 18px 18px 0 0;
+    animation: gv-sheet .28s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .gv-choice::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin: 2px auto 8px;
+    border-radius: 2px;
+    background: var(--gv-sand);
+  }
+  .gv-choice__label { font-size: var(--gv-t-sm); padding: 4px 14px 8px; }
+  .gv-choice__option { min-height: 60px; font-size: 1.5rem; }
+}
+@keyframes gv-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gv-sheet { from { transform: translateY(100%); } to { transform: none; } }
 
 .gv-composer__actions {
   margin-top: clamp(36px, 6vw, 56px);
@@ -514,6 +608,39 @@
 @media (min-width: 900px) {
   .gv-sticky { left: auto; right: 24px; bottom: 24px; }
   .gv-sticky__wa { padding-inline: 22px; }
+}
+
+/* ---------- phone tuning ---------- */
+@media (max-width: 699px) {
+  .gv { --gv-space: 64px; }
+  .gv-header { padding-top: 14px; }
+  .gv-header__logo { height: 54px; }
+
+  .gv-hero__title { font-size: clamp(2.35rem, 10.4vw, 3rem); max-width: 15ch; }
+  .gv-hero__sub { font-size: var(--gv-t-md); margin-top: 14px; }
+  .gv-hero__ctas { margin-top: 26px; }
+
+  /* full-width primary buttons are easier to hit with a thumb */
+  .gv-hero__ctas .gv-btn,
+  .gv-composer__actions .gv-btn,
+  .gv-closing__ctas .gv-btn,
+  .gv-villa .gv-btn { width: 100%; justify-content: center; }
+  .gv-hero__ctas .gv-call,
+  .gv-closing__ctas .gv-call { width: 100%; text-align: center; }
+
+  .gv-intro__text { font-size: 1.5rem; line-height: 1.35; }
+
+  .gv-composer__sentence { font-size: 1.75rem; line-height: 1.55; max-width: none; }
+  .gv-composer__note { max-width: none; }
+
+  .gv-distances dd { font-size: var(--gv-t-lg); }
+  .gv-faq__item summary { font-size: 1.125rem; }
+  .gv-closing__title { font-size: 2rem; }
+}
+/* short phones (e.g. iPhone SE): keep the hero buttons above the fold */
+@media (max-width: 699px) and (max-height: 700px) {
+  .gv-hero__title { font-size: 2.15rem; }
+  .gv-hero__body { padding-bottom: 28px; }
 }
 
 /* ---------- reduced motion ---------- */
