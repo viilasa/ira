@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 export default function Footer() {
   return (
     <footer className="site-footer">
@@ -28,6 +30,9 @@ export default function Footer() {
         >
           ENQUIRE ABOUT NIRVANA MANSION
         </a>
+        <Link to="/goa-villas" className="footer-villas-link reveal">
+          Villas for sale in South Goa
+        </Link>
       </div>
       <div className="footer-bottom">
         <div className="footer-bottom__lead">

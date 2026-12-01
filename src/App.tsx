@@ -1,12 +1,19 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import About from './pages/About'
 import Projects from './pages/Projects'
 import Blog from './pages/Blog'
 import BlogPost from './pages/BlogPost'
 import Contact from './pages/Contact'
+import GoaVillas from './pages/GoaVillas'
 import StickyContact from './components/shared/StickyContact'
 import ScrollToTop from './components/shared/ScrollToTop'
+
+// The ad landing page has its own WhatsApp bar, so it skips the global Contact button.
+function GlobalContact() {
+  const { pathname } = useLocation()
+  return pathname.startsWith('/goa-villas') ? null : <StickyContact />
+}
 
 export default function App() {
   return (
@@ -19,8 +26,9 @@ export default function App() {
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/goa-villas" element={<GoaVillas />} />
       </Routes>
-      <StickyContact />
+      <GlobalContact />
     </BrowserRouter>
   )
 }

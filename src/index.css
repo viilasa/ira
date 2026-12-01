@@ -1148,6 +1148,16 @@ button { border: none; background: none; cursor: pointer; font-family: inherit; 
   transition: opacity 0.2s;
 }
 .footer-cta:hover { opacity: 0.7; }
+.footer-villas-link {
+  display: inline-block;
+  margin-top: -12px;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.7);
+  text-decoration: underline;
+  text-decoration-color: rgba(184,156,110,0.6);
+  text-underline-offset: 4px;
+}
+.footer-villas-link:hover { color: #fff; }
 .footer-bottom {
   background: rgba(0,0,0,0.3);
   padding: 20px 40px;
