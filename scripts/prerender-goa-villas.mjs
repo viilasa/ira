@@ -31,10 +31,13 @@ metaProp('og:url', seo.url)
 metaProp('og:title', seo.ogTitle)
 metaProp('og:description', seo.description)
 metaProp('og:image', seo.ogImage)
+metaProp('og:image:secure_url', seo.ogImage)
 metaProp('og:image:alt', seo.ogImageAlt)
 metaName('twitter:title', seo.ogTitle)
 metaName('twitter:description', seo.description)
 metaName('twitter:image', seo.ogImage)
+metaName('twitter:image:alt', seo.ogImageAlt)
+metaName('geo.placename', 'Benaulim, South Goa, India')
 
 const address = {
   '@type': 'PostalAddress',

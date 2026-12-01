@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
   <url>
     <loc>https://www.iraestates.in/</loc>
@@ -12,6 +13,15 @@
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://res.cloudinary.com/ddhhlkyut/image/upload/q_auto,f_jpg,w_1600/v1775738313/Cameraview_8_entry_vwa0af.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/ddhhlkyut/image/upload/q_auto,f_jpg,w_1600/v1775738315/Cameraview_9_a8qrge.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/ddhhlkyut/image/upload/q_auto,f_jpg,w_1600/v1775738756/Goa_nbxdnw.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/ddhhlkyut/image/upload/q_auto,f_jpg,w_1600/v1793021711/b_ybtybb_lghq3l.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/ddhhlkyut/image/upload/q_auto,f_jpg,w_1600/v1793021712/dht_tklhak.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/ddhhlkyut/image/upload/q_auto,f_jpg,w_1600/v1793021711/hjkf_b5jme9.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/ddhhlkyut/image/upload/q_auto,f_jpg,w_1600/v1793021711/jhyt_isnpx5.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/ddhhlkyut/image/upload/q_auto,f_jpg,w_1600/v1793021711/feuf_dmrggb.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/ddhhlkyut/image/upload/q_auto,f_jpg,w_1600/v1793021711/edhr_bzvyuf.jpg</image:loc></image:image>
   </url>
 
   <url>
