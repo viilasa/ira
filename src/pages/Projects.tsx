@@ -200,7 +200,7 @@ export default function Projects() {
           </div>
         </div>
 
-        {/* Amenities — massage row on top; private concierge | steam bottom */}
+        {/* Amenities section — hidden for now (massage, private concierge, steam room)
         <section className="amenities-showcase" aria-labelledby="amenities-main-heading">
           <div className="amenities-showcase__inner container">
             <h2 id="amenities-main-heading" className="amenities-showcase__main-heading reveal" data-delay="0.02">Amenities</h2>
@@ -241,7 +241,6 @@ export default function Projects() {
                   </span>
                 </figcaption>
               </figure>
-              {/* Steam room — hidden for now
               <figure className="amenities-showcase__dual">
                 <div className="amenities-showcase__dual-img-wrap reveal" data-delay="0.06">
                   <img
@@ -256,10 +255,10 @@ export default function Projects() {
                   <span className="amenities-showcase__caption-desc reveal" data-delay="0.14">Heat and humidity to soothe muscles and deepen recovery.</span>
                 </figcaption>
               </figure>
-              */}
             </div>
           </div>
         </section>
+        */}
 
         {/* Gallery */}
         <section className="gallery-section">
