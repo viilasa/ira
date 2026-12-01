@@ -241,6 +241,7 @@ export default function Projects() {
                   </span>
                 </figcaption>
               </figure>
+              {/* Steam room — hidden for now
               <figure className="amenities-showcase__dual">
                 <div className="amenities-showcase__dual-img-wrap reveal" data-delay="0.06">
                   <img
@@ -255,6 +256,7 @@ export default function Projects() {
                   <span className="amenities-showcase__caption-desc reveal" data-delay="0.14">Heat and humidity to soothe muscles and deepen recovery.</span>
                 </figcaption>
               </figure>
+              */}
             </div>
           </div>
         </section>
