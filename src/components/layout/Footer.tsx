@@ -23,7 +23,7 @@ export default function Footer() {
           <span>IRA ESTATES</span>
         </div>
         <a
-          href="https://wa.me/919821101180"
+          href="https://wa.me/919310485687"
           target="_blank"
           rel="noopener noreferrer"
           className="footer-cta reveal"

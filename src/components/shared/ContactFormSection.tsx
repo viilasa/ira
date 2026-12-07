@@ -21,7 +21,7 @@ export default function ContactFormSection() {
             pricing, or the IRA Estates experience.
           </p>
           <a
-            href="https://wa.me/919821101180"
+            href="https://wa.me/919310485687"
             className="whatsapp-btn reveal"
             target="_blank"
             rel="noopener noreferrer"

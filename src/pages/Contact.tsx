@@ -50,7 +50,7 @@ export default function Contact() {
                 Kasauli project, we'd love to hear from you.
               </p>
               <a
-                href="https://wa.me/919821101180"
+                href="https://wa.me/919310485687"
                 className="whatsapp-btn reveal"
                 target="_blank"
                 rel="noopener noreferrer"

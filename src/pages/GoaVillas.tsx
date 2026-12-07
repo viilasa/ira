@@ -7,9 +7,9 @@ import seo from '../data/goaVillasSeo.json'
    Single job: start a WhatsApp conversation.
 ------------------------------------------------------------------- */
 
-const WA_NUMBER = '919821101180'
-const PHONE_DISPLAY = '+91 98211 01180'
-const PHONE_TEL = '+919821101180'
+const WA_NUMBER = '919310485687'
+const PHONE_DISPLAY = '+91 93104 85687'
+const PHONE_TEL = '+919310485687'
 
 const LOGO = 'https://res.cloudinary.com/ddhhlkyut/image/upload/q_auto/f_auto/v1776102628/ira_nhitnp.svg'
 
