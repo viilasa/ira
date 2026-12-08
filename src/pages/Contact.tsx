@@ -65,7 +65,7 @@ export default function Contact() {
                 </p>
               </div>
             </div>
-            <ContactForm sourcePage="Contact Page" subject="New Lead — IRA Estates Contact Page" />
+            <ContactForm />
           </div>
         </section>
       </main>

@@ -31,7 +31,7 @@ export default function ContactFormSection() {
             Chat on WhatsApp
           </a>
         </div>
-        <ContactForm sourcePage="Home Contact Section" subject="New Lead — IRA Estates Home Page" />
+        <ContactForm />
       </div>
     </section>
   )

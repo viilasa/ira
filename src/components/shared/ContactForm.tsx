@@ -1,100 +1,42 @@
-import { useState } from 'react'
+import { useEffect, useRef } from 'react'
 
-interface Props {
-  sourcePage?: string
-  subject?: string
+const HS_PORTAL_ID = '248292633'
+const HS_FORM_ID = '8b56dc1d-45cd-4bf0-8aeb-9f24842d7047'
+const HS_REGION = 'na2'
+const HS_SCRIPT_SRC = `https://js-na2.hsforms.net/forms/embed/${HS_PORTAL_ID}.js`
+
+/** Load the HubSpot embed script once per page. */
+function loadHubSpotScript() {
+  if (document.querySelector(`script[src="${HS_SCRIPT_SRC}"]`)) return
+  const s = document.createElement('script')
+  s.src = HS_SCRIPT_SRC
+  s.defer = true
+  document.body.appendChild(s)
 }
 
-export default function ContactForm({ sourcePage = 'Website', subject = 'New Lead — IRA Estates' }: Props) {
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+/**
+ * HubSpot lead form. The HubSpot script watches the DOM for new
+ * `.hs-form-frame` elements, so the frame is appended directly on mount
+ * to make sure it is picked up after client-side route changes too.
+ */
+export default function ContactForm() {
+  const hostRef = useRef<HTMLDivElement>(null)
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setStatus('sending')
-    const form = e.currentTarget
-    const data = new FormData(form)
+  useEffect(() => {
+    const host = hostRef.current
+    if (!host) return
 
-    try {
-      const res = await fetch('https://formsubmit.co/ajax/bhushanbhandari64@gmail.com', {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: data,
-      })
-      if (res.ok) {
-        setStatus('sent')
-        form.reset()
-        setTimeout(() => setStatus('idle'), 4000)
-      } else {
-        setStatus('error')
-        setTimeout(() => setStatus('idle'), 3500)
-      }
-    } catch {
-      setStatus('error')
-      setTimeout(() => setStatus('idle'), 3500)
-    }
-  }
+    const frame = document.createElement('div')
+    frame.className = 'hs-form-frame'
+    frame.dataset.region = HS_REGION
+    frame.dataset.formId = HS_FORM_ID
+    frame.dataset.portalId = HS_PORTAL_ID
+    host.appendChild(frame)
 
-  return (
-    <form className="contact-form" onSubmit={handleSubmit} noValidate>
-      <input type="hidden" name="_captcha" value="false" />
-      <input type="hidden" name="_subject" value={subject} />
-      <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="source_page" value={sourcePage} />
+    loadHubSpotScript()
 
-      <div className="contact-form__row">
-        <div className="contact-form__field reveal">
-          <label className="contact-form__label" htmlFor="cf-name">Full Name</label>
-          <input className="contact-form__input" type="text" id="cf-name" name="name" placeholder="Your name" required />
-        </div>
-        <div className="contact-form__field reveal" data-delay="0.05">
-          <label className="contact-form__label" htmlFor="cf-email">Email Address</label>
-          <input className="contact-form__input" type="email" id="cf-email" name="email" placeholder="you@email.com" required />
-        </div>
-      </div>
+    return () => { host.innerHTML = '' }
+  }, [])
 
-      <div className="contact-form__row">
-        <div className="contact-form__field reveal" data-delay="0.08">
-          <label className="contact-form__label" htmlFor="cf-phone">Phone Number</label>
-          <input className="contact-form__input" type="tel" id="cf-phone" name="phone" placeholder="+91 00000 00000" />
-        </div>
-        <div className="contact-form__field reveal" data-delay="0.11">
-          <label className="contact-form__label" htmlFor="cf-interest">I'm interested in</label>
-          <select className="contact-form__input contact-form__select" id="cf-interest" name="interest">
-            <option value="" disabled>Select an option</option>
-            <option value="goa">IRA Estates — South Goa</option>
-            <option value="kasauli">IRA Estates — Kasauli</option>
-            <option value="visit">Scheduling a site visit</option>
-            <option value="info">General information</option>
-            <option value="other">Other</option>
-          </select>
-        </div>
-      </div>
-
-      <div className="contact-form__field contact-form__field--full reveal" data-delay="0.14">
-        <label className="contact-form__label" htmlFor="cf-message">Message</label>
-        <textarea
-          className="contact-form__input contact-form__textarea"
-          id="cf-message"
-          name="message"
-          placeholder="Tell us a little about yourself or what you'd like to know…"
-          rows={5}
-        />
-      </div>
-
-      <div className="contact-form__footer reveal" data-delay="0.18">
-        <button
-          type="submit"
-          className="btn btn--primary contact-form__submit"
-          disabled={status === 'sending'}
-          style={status === 'sent' ? { background: 'var(--gold)' } : status === 'error' ? { background: '#c0392b' } : undefined}
-        >
-          {status === 'idle' && 'Send Enquiry'}
-          {status === 'sending' && 'Sending…'}
-          {status === 'sent' && 'Sent — Thank You'}
-          {status === 'error' && 'Failed — Try Again'}
-        </button>
-        <p className="contact-form__privacy">We respect your privacy. No spam, ever.</p>
-      </div>
-    </form>
-  )
+  return <div className="contact-form contact-form--hubspot" ref={hostRef} />
 }

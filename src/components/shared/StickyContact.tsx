@@ -32,7 +32,7 @@ export default function StickyContact() {
             <span className="eyebrow">Get in Touch</span>
             <h2 className="contact-dialog__title">Begin your journey<br />to IRA Estates.</h2>
           </div>
-          <ContactForm sourcePage="Sticky Contact" subject="New Lead — IRA Estates Sticky" />
+          <ContactForm />
         </div>
       </div>
     </>
