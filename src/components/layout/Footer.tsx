@@ -43,6 +43,10 @@ export default function Footer() {
               viilasa
             </a>
           </p>
+          <nav className="footer-bottom__legal" aria-label="Legal">
+            <Link to="/privacy-policy">Privacy Policy</Link>
+            <Link to="/terms">Terms &amp; Conditions</Link>
+          </nav>
         </div>
         <p className="footer-bottom__disclaimer">
           Disclaimer: All renders, images, and specifications are indicative and subject to change at the sole discretion of IRA Estates. This communication does not constitute an offer or agreement of sale. Interested parties are advised to conduct their own due diligence.

@@ -574,6 +574,8 @@
   color: var(--gv-stone);
 }
 .gv-footer__legal { margin-top: 8px; max-width: 70ch; font-size: 0.8125rem; }
+.gv-footer__links { margin-top: 12px; display: flex; gap: 20px; font-size: 0.8125rem; }
+.gv-footer__links a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 900px) { .gv-footer { padding-bottom: 48px; } }
 
 /* ---------- sticky mobile bar ---------- */

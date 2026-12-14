@@ -1188,6 +1188,14 @@ button { border: none; background: none; cursor: pointer; font-family: inherit; 
   transition: color 0.2s;
 }
 .footer-bottom__credits a:hover { color: var(--gold); }
+.footer-bottom__legal { display: flex; gap: 18px; flex-wrap: wrap; }
+.footer-bottom__legal a {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+.footer-bottom__legal a:hover { color: var(--gold); }
 .footer-bottom__disclaimer { font-size: 0.65rem; color: rgba(255,255,255,0.2); line-height: 1.6; max-width: 600px; }
 .footer-bottom__social { display: flex; gap: 16px; }
 .footer-bottom__social a { color: rgba(255,255,255,0.4); transition: color 0.2s; }
@@ -2813,4 +2821,39 @@ html, body { overflow-x: clip; }
   .specs-illus-col { display: flex !important; order: 2; justify-content: center; margin: 16px 0; }
   .specs-illus-col img { width: min(80vw, 300px); max-width: 100%; }
   .specs-inner > div:nth-child(2) { order: 3; } /* Interiors */
+}
+
+/* ============================================================
+   LEGAL PAGES (Privacy Policy, Terms & Conditions)
+============================================================ */
+.legal { padding: 64px 0 120px; background: var(--white); }
+.legal__inner { max-width: 800px; margin: 0 auto; color: var(--slate); font-size: 0.95rem; line-height: 1.8; }
+.legal__inner > * + * { margin-top: 16px; }
+.legal__inner h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-top: 48px;
+}
+.legal__inner h3 {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-top: 28px;
+}
+.legal__inner ul { padding-left: 1.2em; list-style: disc; }
+.legal__inner li + li { margin-top: 8px; }
+.legal__inner li::marker { color: var(--gold); }
+.legal__inner address { font-style: normal; }
+.legal__inner a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.legal__inner a:hover { color: var(--gold); }
+@media (max-width: 767px) {
+  .legal { padding: 40px 0 80px; }
+  .legal__inner { font-size: 0.9rem; }
+  .legal__inner h2 { margin-top: 36px; }
 }

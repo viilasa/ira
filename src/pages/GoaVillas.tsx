@@ -570,6 +570,10 @@ export default function GoaVillas() {
           All renders, images and specifications are indicative and may change at the discretion of
           IRA Estates. This page is not an offer or agreement of sale.
         </p>
+        <p className="gv-footer__links">
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms">Terms &amp; Conditions</a>
+        </p>
       </footer>
 
       {/* Mobile sticky bar */}

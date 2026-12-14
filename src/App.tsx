@@ -6,6 +6,8 @@ import Blog from './pages/Blog'
 import BlogPost from './pages/BlogPost'
 import Contact from './pages/Contact'
 import GoaVillas from './pages/GoaVillas'
+import PrivacyPolicy from './pages/PrivacyPolicy'
+import Terms from './pages/Terms'
 import StickyContact from './components/shared/StickyContact'
 import ScrollToTop from './components/shared/ScrollToTop'
 
@@ -27,6 +29,8 @@ export default function App() {
         <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/goa-villas" element={<GoaVillas />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/terms" element={<Terms />} />
       </Routes>
       <GlobalContact />
     </BrowserRouter>
